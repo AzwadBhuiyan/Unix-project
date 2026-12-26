@@ -13,7 +13,7 @@ public class MultithreadedServer {
                 System.out.println("New client connected");
 
                 // Create a new thread to handle the client
-                ClientHandler clientHandler = new ClientHandler(clientSocket);
+                ClientThread clientHandler = new ClientThread(clientSocket);
                 Thread clientThread = new Thread(clientHandler);
                 clientThread.start();
             }
@@ -23,10 +23,10 @@ public class MultithreadedServer {
     }
 }
 
-class ClientHandler implements Runnable {
+class ClientThread implements Runnable {
     private final Socket clientSocket;
 
-    public ClientHandler(Socket clientSocket) {
+    public ClientThread(Socket clientSocket) {
         this.clientSocket = clientSocket;
     }
 
